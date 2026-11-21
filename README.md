@@ -46,3 +46,30 @@ find . -type f -size 1033c ! -executable -exec file {} + | grep text
 - find gives full paths → cat ./folder/.file (folder/file)
 - ./ only needed for names starting with "-" or to run scripts
 
+_## 21/11 – Level 6→7: searching the whole server_
+
+### Situation
+- Home folder empty → password is "somewhere on the server"
+- Clue: when ls shows nothing useful, switch from exploring to searching
+
+### Command pattern
+find / -user bandit7 -group bandit6 -size 33c 2>/dev/null
+- /                → search the ENTIRE filesystem (root)
+- -user bandit7    → file owner
+- -group bandit6   → file group
+- -size 33c        → exactly 33 bytes (c = bytes!)
+- 2>/dev/null      → hide error messages
+    - 2 = error output (stderr), > = redirect, /dev/null = "trash can"
+
+### Then
+cat /full/path/from/find   → copy the path find gives you
+
+### Mistakes I made
+- cd./ → needs a SPACE: cd ./
+- . = current folder; cd . / cat . / ls . all point to the same place
+- I explored my home folder instead of reading the level hints first
+
+### Lesson
+Read the level → list the properties → 1 property = 1 find option.
+I don't need to remember everything, I need to know where my notes are.
+
