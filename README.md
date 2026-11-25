@@ -73,3 +73,16 @@ cat /full/path/from/find   → copy the path find gives you
 Read the level → list the properties → 1 property = 1 find option.
 I don't need to remember everything, I need to know where my notes are.
 
+## 24/11 – Bandit level 7→8 + networking day
+
+### Bandit 7→8
+grep millionth data.txt
+- grep searches inside a file and prints only matching lines
+- no need to open a huge file: search it
+
+### Networking (modules 3, 14, 15)
+- OSI model: 7 layers; TCP/IP model: 4 layers
+- Layer 4 (transport): TCP = reliable (3-way handshake SYN → SYN-ACK → ACK), UDP = fast, no guarantee
+- Ports: HTTP 80, HTTPS 443, DNS 53, DHCP 67/68, SSH 22, FTP 20/21, SMTP 25
+- Exercises 14.8.1 / 15.4.8: not fully correct → redo Saturday
+
