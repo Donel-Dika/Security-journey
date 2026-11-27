@@ -86,3 +86,31 @@ grep millionth data.txt
 - Ports: HTTP 80, HTTPS 443, DNS 53, DHCP 67/68, SSH 22, FTP 20/21, SMTP 25
 - Exercises 14.8.1 / 15.4.8: not fully correct → redo Saturday
 
+
+
+## 27/11 – Bandit level 8→9: finding the unique line
+
+### Goal
+The password is the only line in data.txt that appears exactly once.
+
+### Solution
+sort data.txt | uniq -u
+
+### How it works
+- sort data.txt → puts lines in alphabetical order, so identical lines end up next to each other
+- | (pipe) → sends the sorted output to the next command
+- uniq -u → shows only lines that appear exactly once (-u = unique)
+
+### Why separately didn't work
+- sort alone → shows all lines, duplicates included
+- uniq alone → only compares ADJACENT lines; in an unsorted file duplicates are scattered
+- uniq without -u → shows one copy of every line, not just the unique one
+
+### Mistakes I made
+- cd data.txt → cd only works on folders, not files
+- grep = data.txt → grep searches for a word; this level isn't about a word, it's about counting
+
+### Lesson
+Small commands chained with | can do what no single command can.
+Read the goal carefully: "appears once" = counting, not searching.
+
