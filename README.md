@@ -114,3 +114,12 @@ sort data.txt | uniq -u
 Small commands chained with | can do what no single command can.
 Read the goal carefully: "appears once" = counting, not searching.
 
+
+## 04/12 - Bandit level 9->10
+
+docs(bandit): complete level 9 → 10
+
+- Learned that grep only reports "Binary file matches" on binary files
+- Used `strings` to extract the human-readable text from data.txt
+- Piped the output into grep to filter for the line with repeated '='
+- Takeaway: combine small tools with pipes instead of forcing one command
